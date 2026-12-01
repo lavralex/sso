@@ -8,7 +8,8 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-func HashPassword(raw string) (domain.PasswordHash, error){
+// HashPassword hashes a raw password.
+func HashPassword(raw string) (domain.PasswordHash, error) {
 	hash, err := bcrypt.GenerateFromPassword([]byte(raw), bcrypt.DefaultCost)
 	if err != nil {
 		return domain.PasswordHash(""), fmt.Errorf("hash password: %w", err)
@@ -16,13 +17,14 @@ func HashPassword(raw string) (domain.PasswordHash, error){
 	return domain.PasswordHash(hash), nil
 }
 
+// CheckPassword reports whether a password match a hash.
 func CheckPassword(hash domain.PasswordHash, password string) (bool, error) {
-	if err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(password));
-	err != nil {
+	err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(password))
+	if err != nil {
 		if errors.Is(err, bcrypt.ErrMismatchedHashAndPassword) {
 			return false, nil
 		}
 		return false, fmt.Errorf("check password: %w", err)
-	} 
+	}
 	return true, nil
 }

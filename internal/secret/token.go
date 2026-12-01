@@ -10,7 +10,8 @@ import (
 	"github.com/lavralex/sso/internal/domain"
 )
 
-func NewRawToken() (string, error){
+// NewRawToken generates a raw token.
+func NewRawToken() (string, error) {
 	b := make([]byte, 32)
 	if _, err := rand.Read(b); err != nil {
 		return "", fmt.Errorf("new row token: %w", err)
@@ -18,8 +19,8 @@ func NewRawToken() (string, error){
 	return base64.RawURLEncoding.EncodeToString(b), nil
 }
 
+// HashToken hashes a raw token.
 func HashToken(raw string) domain.RefreshTokenHash {
 	sum := sha256.Sum256([]byte(raw))
 	return domain.RefreshTokenHash(hex.EncodeToString(sum[:]))
 }
-
