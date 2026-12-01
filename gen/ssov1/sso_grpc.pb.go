@@ -24,6 +24,7 @@ const (
 	Auth_Login_FullMethodName         = "/sso.Auth/Login"
 	Auth_RefreshTokens_FullMethodName = "/sso.Auth/RefreshTokens"
 	Auth_Logout_FullMethodName        = "/sso.Auth/Logout"
+	Auth_ValidateToken_FullMethodName = "/sso.Auth/ValidateToken"
 )
 
 // AuthClient is the client API for Auth service.
@@ -34,6 +35,7 @@ type AuthClient interface {
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*TokenResponse, error)
 	RefreshTokens(ctx context.Context, in *RefreshToken, opts ...grpc.CallOption) (*TokenResponse, error)
 	Logout(ctx context.Context, in *RefreshToken, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ValidateToken(ctx context.Context, in *AccessToken, opts ...grpc.CallOption) (*ValidateResponse, error)
 }
 
 type authClient struct {
@@ -84,6 +86,16 @@ func (c *authClient) Logout(ctx context.Context, in *RefreshToken, opts ...grpc.
 	return out, nil
 }
 
+func (c *authClient) ValidateToken(ctx context.Context, in *AccessToken, opts ...grpc.CallOption) (*ValidateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ValidateResponse)
+	err := c.cc.Invoke(ctx, Auth_ValidateToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AuthServer is the server API for Auth service.
 // All implementations must embed UnimplementedAuthServer
 // for forward compatibility.
@@ -92,6 +104,7 @@ type AuthServer interface {
 	Login(context.Context, *LoginRequest) (*TokenResponse, error)
 	RefreshTokens(context.Context, *RefreshToken) (*TokenResponse, error)
 	Logout(context.Context, *RefreshToken) (*emptypb.Empty, error)
+	ValidateToken(context.Context, *AccessToken) (*ValidateResponse, error)
 	mustEmbedUnimplementedAuthServer()
 }
 
@@ -113,6 +126,9 @@ func (UnimplementedAuthServer) RefreshTokens(context.Context, *RefreshToken) (*T
 }
 func (UnimplementedAuthServer) Logout(context.Context, *RefreshToken) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method Logout not implemented")
+}
+func (UnimplementedAuthServer) ValidateToken(context.Context, *AccessToken) (*ValidateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ValidateToken not implemented")
 }
 func (UnimplementedAuthServer) mustEmbedUnimplementedAuthServer() {}
 func (UnimplementedAuthServer) testEmbeddedByValue()              {}
@@ -207,6 +223,24 @@ func _Auth_Logout_Handler(srv interface{}, ctx context.Context, dec func(interfa
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Auth_ValidateToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AccessToken)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServer).ValidateToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Auth_ValidateToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServer).ValidateToken(ctx, req.(*AccessToken))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Auth_ServiceDesc is the grpc.ServiceDesc for Auth service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -229,6 +263,10 @@ var Auth_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Logout",
 			Handler:    _Auth_Logout_Handler,
+		},
+		{
+			MethodName: "ValidateToken",
+			Handler:    _Auth_ValidateToken_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

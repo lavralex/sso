@@ -290,6 +290,118 @@ func (x *TokenResponse) GetAccessToken() string {
 	return ""
 }
 
+type AccessToken struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccessToken   string                 `protobuf:"bytes,1,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccessToken) Reset() {
+	*x = AccessToken{}
+	mi := &file_sso_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccessToken) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccessToken) ProtoMessage() {}
+
+func (x *AccessToken) ProtoReflect() protoreflect.Message {
+	mi := &file_sso_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccessToken.ProtoReflect.Descriptor instead.
+func (*AccessToken) Descriptor() ([]byte, []int) {
+	return file_sso_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *AccessToken) GetAccessToken() string {
+	if x != nil {
+		return x.AccessToken
+	}
+	return ""
+}
+
+type ValidateResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	SessionId     string                 `protobuf:"bytes,2,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	IsAdmin       bool                   `protobuf:"varint,3,opt,name=is_admin,json=isAdmin,proto3" json:"is_admin,omitempty"`
+	IsBanned      bool                   `protobuf:"varint,4,opt,name=is_banned,json=isBanned,proto3" json:"is_banned,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ValidateResponse) Reset() {
+	*x = ValidateResponse{}
+	mi := &file_sso_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ValidateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ValidateResponse) ProtoMessage() {}
+
+func (x *ValidateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sso_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ValidateResponse.ProtoReflect.Descriptor instead.
+func (*ValidateResponse) Descriptor() ([]byte, []int) {
+	return file_sso_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ValidateResponse) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *ValidateResponse) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *ValidateResponse) GetIsAdmin() bool {
+	if x != nil {
+		return x.IsAdmin
+	}
+	return false
+}
+
+func (x *ValidateResponse) GetIsBanned() bool {
+	if x != nil {
+		return x.IsBanned
+	}
+	return false
+}
+
 var File_sso_proto protoreflect.FileDescriptor
 
 const file_sso_proto_rawDesc = "" +
@@ -310,12 +422,21 @@ const file_sso_proto_rawDesc = "" +
 	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken\"W\n" +
 	"\rTokenResponse\x12#\n" +
 	"\rrefresh_token\x18\x01 \x01(\tR\frefreshToken\x12!\n" +
-	"\faccess_token\x18\x02 \x01(\tR\vaccessToken2\xdc\x01\n" +
+	"\faccess_token\x18\x02 \x01(\tR\vaccessToken\"0\n" +
+	"\vAccessToken\x12!\n" +
+	"\faccess_token\x18\x01 \x01(\tR\vaccessToken\"\x82\x01\n" +
+	"\x10ValidateResponse\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x02 \x01(\tR\tsessionId\x12\x19\n" +
+	"\bis_admin\x18\x03 \x01(\bR\aisAdmin\x12\x1b\n" +
+	"\tis_banned\x18\x04 \x01(\bR\bisBanned2\x96\x02\n" +
 	"\x04Auth\x127\n" +
 	"\bRegister\x12\x14.sso.RegisterRequest\x1a\x15.sso.RegisterResponse\x12.\n" +
 	"\x05Login\x12\x11.sso.LoginRequest\x1a\x12.sso.TokenResponse\x126\n" +
 	"\rRefreshTokens\x12\x11.sso.RefreshToken\x1a\x12.sso.TokenResponse\x123\n" +
-	"\x06Logout\x12\x11.sso.RefreshToken\x1a\x16.google.protobuf.EmptyB\x0fZ\rgen/ssov1;ssob\x06proto3"
+	"\x06Logout\x12\x11.sso.RefreshToken\x1a\x16.google.protobuf.Empty\x128\n" +
+	"\rValidateToken\x12\x10.sso.AccessToken\x1a\x15.sso.ValidateResponseB\x0fZ\rgen/ssov1;ssob\x06proto3"
 
 var (
 	file_sso_proto_rawDescOnce sync.Once
@@ -329,26 +450,30 @@ func file_sso_proto_rawDescGZIP() []byte {
 	return file_sso_proto_rawDescData
 }
 
-var file_sso_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_sso_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_sso_proto_goTypes = []any{
 	(*RegisterRequest)(nil),  // 0: sso.RegisterRequest
 	(*RegisterResponse)(nil), // 1: sso.RegisterResponse
 	(*LoginRequest)(nil),     // 2: sso.LoginRequest
 	(*RefreshToken)(nil),     // 3: sso.RefreshToken
 	(*TokenResponse)(nil),    // 4: sso.TokenResponse
-	(*emptypb.Empty)(nil),    // 5: google.protobuf.Empty
+	(*AccessToken)(nil),      // 5: sso.AccessToken
+	(*ValidateResponse)(nil), // 6: sso.ValidateResponse
+	(*emptypb.Empty)(nil),    // 7: google.protobuf.Empty
 }
 var file_sso_proto_depIdxs = []int32{
 	0, // 0: sso.Auth.Register:input_type -> sso.RegisterRequest
 	2, // 1: sso.Auth.Login:input_type -> sso.LoginRequest
 	3, // 2: sso.Auth.RefreshTokens:input_type -> sso.RefreshToken
 	3, // 3: sso.Auth.Logout:input_type -> sso.RefreshToken
-	1, // 4: sso.Auth.Register:output_type -> sso.RegisterResponse
-	4, // 5: sso.Auth.Login:output_type -> sso.TokenResponse
-	4, // 6: sso.Auth.RefreshTokens:output_type -> sso.TokenResponse
-	5, // 7: sso.Auth.Logout:output_type -> google.protobuf.Empty
-	4, // [4:8] is the sub-list for method output_type
-	0, // [0:4] is the sub-list for method input_type
+	5, // 4: sso.Auth.ValidateToken:input_type -> sso.AccessToken
+	1, // 5: sso.Auth.Register:output_type -> sso.RegisterResponse
+	4, // 6: sso.Auth.Login:output_type -> sso.TokenResponse
+	4, // 7: sso.Auth.RefreshTokens:output_type -> sso.TokenResponse
+	7, // 8: sso.Auth.Logout:output_type -> google.protobuf.Empty
+	6, // 9: sso.Auth.ValidateToken:output_type -> sso.ValidateResponse
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -365,7 +490,7 @@ func file_sso_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sso_proto_rawDesc), len(file_sso_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

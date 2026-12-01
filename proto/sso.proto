@@ -11,6 +11,7 @@ service Auth {
   rpc Login(LoginRequest) returns (TokenResponse);
   rpc RefreshTokens(RefreshToken) returns (TokenResponse);
   rpc Logout(RefreshToken) returns (google.protobuf.Empty);
+  rpc ValidateToken(AccessToken) returns (ValidateResponse);
 }
 
 message RegisterRequest {
@@ -37,4 +38,15 @@ message RefreshToken {
 message TokenResponse {
   string refresh_token = 1;
   string access_token = 2;
+}
+
+message AccessToken {
+  string access_token = 1;
+}
+
+message ValidateResponse {
+  string user_id = 1;
+  string session_id = 2;
+  bool is_admin = 3;
+  bool is_banned = 4;
 }
