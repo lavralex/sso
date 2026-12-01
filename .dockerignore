@@ -1,0 +1,7 @@
+.git
+.gitignore
+notes
+*.md
+coverage.out
+bin
+tmp
